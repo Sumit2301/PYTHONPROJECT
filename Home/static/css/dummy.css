@@ -1,0 +1,10 @@
+body{
+background-color:yellow;
+color:red;
+}
+.box{
+width:200px;
+height:200px;
+backrgound-color:yellow;
+border:2px solid black;
+}

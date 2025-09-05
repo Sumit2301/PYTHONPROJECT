@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">This page demonstrates {% templatetag openblock %} if {% templatetag closeblock %},
+        {% templatetag openblock %} for {% templatetag closeblock %},
+        {% templatetag openblock %} empty {% templatetag closeblock %},
+        and static files in Django — with real user input.
+    </h1>
+
+    <!-- User Input Form -->
+    <form method="get" class="card">
+        <div class="form-group">
+            <label>Enter your name:</label>
+            <input type="text" name="name" value="{{ user_name|default:'' }}" class="form-control">
+        </div>
+
+        <div class="form-group">
+            <label>Add a notification (optional):</label>
+            <input type="text" name="note" class="form-control">
+        </div>
+
+        <button type="submit" class="btn">Submit</button>
+    </form>
+
+    <!-- Greeting -->
+    {% if user_name %}
+        <div class="alert alert-success">
+            Hello, {{ user_name }}! Welcome back.
+        </div>
+    {% else %}
+        <div class="alert alert-error">
+            Hello, Guest! Please enter your name above.
+        </div>
+    {% endif %}
+
+    <!-- Premium user -->
+    {% if is_premium_user %}
+        <div class="alert alert-warning">
+            You are a premium member. Enjoy exclusive features.
+        </div>
+    {% endif %}
+
+    <!-- Notifications -->
+    <h3 class="mt-6">Your Notifications:</h3>
+    <ul style="list-style-type: disc; padding-left: 1.5rem;">
+        {% for note in notifications %}
+            <li>{{ note }}</li>
+        {% empty %}
+            <li>No new notifications.</li>
+        {% endfor %}
+    </ul>
+
+    <!-- Features -->
+    <section class="grid grid-cols-3" style="padding: 2rem 0; gap: 2rem;">
+        {% for feature in features %}
+            <div class="card" style="transition: all 0.3s ease;">
+                <i class="{{ feature.icon }}" style="font-size: 1.75rem; color: {{ feature.color }}; margin-bottom: 1rem;"></i>
+                <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">{{ feature.title }}</h3>
+                <p>{{ feature.description }}</p>
+            </div>
+        {% empty %}
+            <p class="text-center" style="grid-column: 1 / -1; color: #666;">
+                No features available at the moment.
+            </p>
+        {% endfor %}
+    </section>
+</div>
+
+{% endblock %}
